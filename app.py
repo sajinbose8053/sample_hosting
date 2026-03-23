@@ -2,13 +2,10 @@ from flask import Flask, request,render_template
 
 app = Flask(__name__)
 
-@app.route("/",methods = ["GET","POST"])
+@app.route("/")
 def home():
     name = request.args.get("name")
-    print(name)
-    username=request.form("name")
-    password = request.form("password")
-    return render_template("hi.html")
+    return f"hello {name}"
 '''
 @app.route("/login")
 def login():
